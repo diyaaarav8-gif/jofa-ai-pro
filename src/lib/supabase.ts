@@ -1,15 +1,13 @@
 
 import { createClient } from '@supabase/supabase-js';
 
-const url = import.meta.env.VITE_SUPABASE_URL as
-  | string
-  | undefined;
+const url = import.meta.env.VITE_SUPABASE_URL;
+const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as
-  | string
-  | undefined;
+if (!url || !anonKey) {
+  throw new Error(
+    'Supabase connection is missing. Check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.'
+  );
+}
 
-export const supabase =
-  url && anonKey
-    ? createClient(url, anonKey)
-    : null;
+export const supabase = createClient(url, anonKey);
